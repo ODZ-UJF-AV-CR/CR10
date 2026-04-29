@@ -1,17 +1,32 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
+<meta charset="utf-8">
 <title>CR10</title>
-<script language="javascript">
-<!--
-function runcgi()
-{
-window.location.href='cgi-bin/cr10.cgi?FD=2001-4-15&days=20&action=Submit';
-}
-// -->
-</script>
+<link rel="stylesheet" type="text/css" href="style/aircraft.css">
+<link rel="shortcut icon" type="image/x-icon" href="style/favicon.ico" />
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
 </head>
-
 <body>
-<script type="text/javascript" language="javascript"> onload = runcgi()</script>
-</body> 
+
+<h1>CR10 database</h1>
+
+<form id="cr10-form" onsubmit="return false;">
+    Day: <input type="text" id="FD" name="FD" value="2001-04-15" />
+    &nbsp;&nbsp;
+    Window +-: <input type="text" id="days" name="days" value="20" /> days
+    &nbsp;&nbsp;
+    <input type="button" id="submit-btn" value="Submit" onclick="renderPlot()" />
+    <br><br>
+
+    <div id="plot" style="width:100%; max-width:1200px; height:550px; background:rgba(255,255,255,0.85);"></div>
+    <div id="status" style="padding-top:6px; color:#ddd;"></div>
+
+    <p>When using these data, please read this <a href="license.html">info</a>.</p>
+
+    <input type="button" id="download-btn" value="Download" onclick="downloadCSV()" />
+</form>
+
+<script src="app.js"></script>
+</body>
 </html>
